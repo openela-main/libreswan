@@ -31,7 +31,7 @@
 Name: libreswan
 Summary: Internet Key Exchange (IKEv1 and IKEv2) implementation for IPsec
 # version is generated in the release script
-Version: 5.4.1
+Version: 5.4.2
 Release: %{?prever:0.}1%{?prever:.%{prever}}%{?dist}
 # The code in lib/libswan/nss_copies.c is under MPL-2.0, while the
 # rest is under GPL-2.0-or-later
@@ -45,8 +45,6 @@ Source3: https://download.libreswan.org/cavs/ikev1_dsa.fax.bz2
 Source4: https://download.libreswan.org/cavs/ikev1_psk.fax.bz2
 Source5: https://download.libreswan.org/cavs/ikev2.fax.bz2
 %endif
-
-Patch1: libreswan-4.15-ipsec_import.patch
 
 BuildRequires: audit-libs-devel
 BuildRequires: bison
@@ -239,5 +237,8 @@ certutil -N -d sql:$tmpdir --empty-password
 %{_libexecdir}/ipsec
 
 %changelog
+* Thu Nov 26 2026 Sahana Prasad  <sahana@redhat.com> - 5.4.2-1
+- Fix CVE fixes CVE-2026-110339 and CVE-2026-115846 (RHEL-309458 and RHEL-309462)
+
 * Wed Oct 21 2026 Sahana Prasad  <sahana@redhat.com> - 5.4.1-1
 - Fix CVE fixes CVE-2026-94453, CVE-2026-77207, and CVE-2026-77206 (RHEL-281877, RHEL-281984, and RHEL-281991)
